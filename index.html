@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecolife - Shop better -</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700;1,9..144,800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/x-icon" href="img/favicon.png">
+</head>
+<body class="lk">
+
+<!-- LOADER -->
+<div id="ld">
+  <div class="ld-logo">
+    <!-- Ecolife logo SVG - same style as original -->
+    <svg class="ld-logosvg" viewBox="0 0 120 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="27" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="800" font-style="italic" fill="#2a9d8f" letter-spacing="-1">ecolife</text>
+    </svg>
+  </div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <!-- Floating Nav -->
+  <nav class="hero-nav">
+    <div style="display:flex;align-items:center;">
+      <a href="#" class="hn-logo">
+        <svg viewBox="0 0 110 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="26" font-family="Fraunces, Georgia, serif" font-size="28" font-weight="800" font-style="italic" fill="#2a9d8f" letter-spacing="-1">ecolife</text>
+        </svg>
+      </a>
+      <ul class="hn-links">
+        <li><a href="#">Browse</a></li>
+        <li><a href="#">Brands</a></li>
+        <li><a href="#">Learn</a></li>
+        <li><a href="#">Brand Reports</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+    <div class="hn-right">
+      <button class="hn-icon-btn" aria-label="Account">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Left panel -->
+  <div class="hero-left">
+    <h1 class="hero-h1" id="heroH1">Discover Sustainable Brands and Products</h1>
+    <p class="hero-desc">Hundreds of brands, thousands of products. Make every purchase a statement with Ecolife — the global search engine for sustainable choices.</p>
+    <div class="hero-btns">
+      <a href="/shop?gender=womens" class="btn-pill">
+        <span class="btn-txt"><span>Browse women's</span><span>Browse women's</span></span>
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="/shop?gender=mens" class="btn-pill-ghost">
+        <span class="btn-txt"><span>Browse men's</span><span>Browse men's</span></span>
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Pause button – at boundary between left/right panels -->
+  <!-- Right panel: dual scrolling columns (JS builds) -->
+  <div class="hero-right" id="heroRight">
+    <div class="vcol ca" id="colA"></div>
+    <div class="vcol cb" id="colB"></div>
+  </div>
+</div>
+<!-- AS FEATURED IN -->
+<div class="featured-in rv">
+  <span class="fi-label">As Featured In</span>
+  <div class="fi-logos">
+
+    <!-- The Guardian -->
+    <div class="fi-logo-item">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 72" height="72" fill="white" aria-label="The Guardian">
+        <text x="0" y="30" font-family="Georgia,'Times New Roman',serif" font-size="26" font-weight="700" font-style="italic" letter-spacing="-0.5">The</text>
+        <text x="0" y="68" font-family="Georgia,'Times New Roman',serif" font-size="36" font-weight="700" font-style="italic" letter-spacing="-1">Guardian</text>
+      </svg>
+    </div>
+
+    <!-- Cambridge University Press -->
+    <div class="fi-logo-item" style="flex-direction:column;gap:8px">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 48" height="52" fill="white" aria-hidden="true">
+        <path d="M26 2 L42 10 L42 30 Q42 42 26 48 Q10 42 10 30 L10 10 Z" fill="none" stroke="white" stroke-width="1.8"/>
+        <line x1="26" y1="2" x2="26" y2="48" stroke="white" stroke-width="1.2"/>
+        <line x1="10" y1="22" x2="42" y2="22" stroke="white" stroke-width="1.2"/>
+        <line x1="10" y1="34" x2="42" y2="34" stroke="white" stroke-width="0.8"/>
+        <rect x="12" y="4" width="12" height="16" fill="none" stroke="white" stroke-width="0.5" rx="1"/>
+        <rect x="28" y="4" width="12" height="16" fill="none" stroke="white" stroke-width="0.5" rx="1"/>
+        <rect x="12" y="24" width="12" height="8" fill="none" stroke="white" stroke-width="0.6" rx="1"/>
+        <rect x="28" y="24" width="12" height="8" fill="none" stroke="white" stroke-width="0.6" rx="1"/>
+      </svg>
+      <div style="text-align:center;line-height:1.3">
+        <div style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:2.5px;color:white">CAMBRIDGE</div>
+        <div style="font-family:Arial,sans-serif;font-size:10px;letter-spacing:1.5px;color:rgba(255,255,255,.85)">UNIVERSITY PRESS</div>
+      </div>
+    </div>
+
+    <!-- Sierra Club -->
+    <div class="fi-logo-item" style="gap:12px">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 36" height="46" fill="white" aria-hidden="true">
+        <rect x="14" y="26" width="4" height="8" fill="white"/>
+        <polygon points="16,2 28,18 22,18 26,26 6,26 10,18 4,18" fill="white"/>
+      </svg>
+      <div style="line-height:1.2">
+        <div style="font-family:'Arial Black',Arial,sans-serif;font-size:18px;font-weight:900;letter-spacing:2px;color:white">SIERRA</div>
+        <div style="font-family:'Arial Black',Arial,sans-serif;font-size:18px;font-weight:900;letter-spacing:2px;color:white">CLUB</div>
+      </div>
+    </div>
+
+    <!-- EPA -->
+    <div class="fi-logo-item" style="gap:12px">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" height="40" fill="white" aria-hidden="true">
+        <circle cx="14" cy="10" r="3" fill="white"/>
+        <path d="M14 1 C14 1 8 5 8 12 C8 17 11 20 14 22 C17 20 20 17 20 12 C20 5 14 1 14 1Z" fill="none" stroke="white" stroke-width="1.8"/>
+        <path d="M4 14 C7 10 11 9 14 10" fill="none" stroke="white" stroke-width="1.8"/>
+        <line x1="14" y1="22" x2="14" y2="27" stroke="white" stroke-width="1.8"/>
+        <line x1="10" y1="25" x2="18" y2="25" stroke="white" stroke-width="1.5"/>
+      </svg>
+      <span style="font-family:'Arial Black',Arial,sans-serif;font-size:36px;font-weight:900;letter-spacing:1px;color:white">EPA</span>
+    </div>
+
+    <!-- Cornell University -->
+    <div class="fi-logo-item">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" height="88" fill="none" stroke="white" aria-label="Cornell University">
+        <circle cx="32" cy="32" r="30" stroke-width="1.8"/>
+        <circle cx="32" cy="32" r="23" stroke-width="0.8"/>
+        <path d="M32 14 L43 20 L43 38 Q43 46 32 52 Q21 46 21 38 L21 20 Z" stroke-width="1.4"/>
+        <line x1="21" y1="28" x2="43" y2="28" stroke-width="0.9"/>
+        <line x1="32" y1="14" x2="32" y2="52" stroke-width="0.9"/>
+        <text x="32" y="8" font-family="Arial,sans-serif" font-size="4.5" font-weight="700" letter-spacing="1" text-anchor="middle" fill="white" stroke="none">CORNELL UNIVERSITY</text>
+        <text x="32" y="59" font-family="Arial,sans-serif" font-size="4" letter-spacing="0.6" text-anchor="middle" fill="white" stroke="none">FOUNDED A.D. 1865</text>
+      </svg>
+    </div>
+
+    <!-- The New York Times -->
+    <div class="fi-logo-item" style="flex-direction:column">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 72" height="72" fill="white" aria-label="The New York Times">
+        <text x="75" y="20" font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif" font-size="18" font-weight="700" text-anchor="middle" font-style="italic">The</text>
+        <text x="75" y="46" font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0.3">New York</text>
+        <text x="75" y="70" font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0.3">Times</text>
+      </svg>
+    </div>
+
+  </div>
+</div>
+
+<!-- LEARN -->
+<div class="learn-sec">
+  <div class="learn-hd rv">
+    <h2>Learn About<br>Sustainability</h2>
+    <p>We provide evidence-based sustainability insights in our content library.</p>
+    <a href="#" class="learn-view-btn">View all articles <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+
+  <!-- Row 1: TENCEL + Recycled Cotton + Greenwashing dict (3 equal cols) -->
+  <div class="ag-row1 rv">
+    <a href="#" class="ac d1">
+      <div class="ac-img-wrap"><img src="https://www.datocms-assets.com/143982/1737523859-tencel-lyocell-fabric.png?ar64=NDoz&fit=crop" loading="lazy" alt="TENCEL Lyocell"></div>
+      <div class="ac-body"><div class="ac-tag">Fabric Guides</div><div class="ac-title">What Is TENCEL Lyocell?</div></div>
+    </a>
+    <a href="#" class="ac d2">
+      <div class="ac-img-wrap"><img src="https://www.datocms-assets.com/143982/1737520473-recycled-cotton-fabric.png?ar64=NDoz&fit=crop" loading="lazy" alt="Recycled Cotton"></div>
+      <div class="ac-body"><div class="ac-tag">Fabric Guides</div><div class="ac-title">What Is Recycled Cotton?</div></div>
+    </a>
+    <!-- Greenwashing dict card -->
+    <a href="#" class="ac ac-dict dict-row d3">
+      <div class="ac-dict-img"><img src="https://www.datocms-assets.com/143982/1740370697-definition-of-greenwashing.png" loading="lazy" alt="Greenwashing"></div>
+      <div class="ac-dict-body">
+        <div class="ac-dict-tag">Dictionary</div>
+        <div class="ac-dict-title">Greenwashing</div>
+        <div class="ac-dict-phonetic">[ ˈɡrēn-ˌwô-shiŋ ]</div>
+        <div class="ac-dict-def">The process of making false or misleading environmental claims to mislead customers.</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Row 2: Recycled Polyester wide (2/3) + Carbon Emission dict (1/3) -->
+  <div class="ag-row2 rv">
+    <a href="#" class="ac d1">
+      <div class="ac-img-wrap"><img src="https://www.datocms-assets.com/143982/1737524512-recycled-polyester-fabric.png" loading="lazy" alt="Recycled Polyester"></div>
+      <div class="ac-body"><div class="ac-tag">Fabric Guides</div><div class="ac-title">What Is Recycled Polyester?</div></div>
+    </a>
+    <a href="#" class="ac ac-dict d2" style="background:#f5ede0">
+      <div class="ac-dict-img"><img src="https://www.datocms-assets.com/143982/1740372697-definition-of-carbon-emission.png" loading="lazy" alt="Carbon Emission"></div>
+      <div class="ac-dict-body">
+        <div class="ac-dict-tag">Dictionary</div>
+        <div class="ac-dict-title" style="color:var(--teal)">Carbon Emission</div>
+        <div class="ac-dict-phonetic">[ ˈkär-bən ē-ˈmi-shən ]</div>
+        <div class="ac-dict-def">The release of carbon compounds into the atmosphere.</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Row 3: Organic Fabrics + Organic Cotton + Organic Linen (3 equal) -->
+  <div class="ag-row3 rv">
+    <a href="#" class="ac d1">
+      <div class="ac-img-wrap"><img src="https://www.datocms-assets.com/143982/1738495357-organic-fabrics.png?ar64=NDoz&fit=crop" loading="lazy" alt="Organic Fabrics"></div>
+      <div class="ac-body"><div class="ac-tag">Fabric Guides</div><div class="ac-title">List of Organic Fabrics &amp; Fibers</div></div>
+    </a>
+    <a href="#" class="ac d2">
+      <div class="ac-img-wrap"><img src="https://www.datocms-assets.com/143982/1737520039-organic-cotton-fabric.png?ar64=NDoz&fit=crop" loading="lazy" alt="Organic Cotton"></div>
+      <div class="ac-body"><div class="ac-tag">Fabric Guides</div><div class="ac-title">What Is Organic Cotton?</div></div>
+    </a>
+    <a href="#" class="ac d3">
+      <div class="ac-img-wrap"><img src="https://www.datocms-assets.com/143982/1737521732-organic-linen-fabric.png?ar64=NDoz&fit=crop" loading="lazy" alt="Organic Linen"></div>
+      <div class="ac-body"><div class="ac-tag">Fabric Guides</div><div class="ac-title">What Is Organic Linen?</div></div>
+    </a>
+  </div>
+</div>
+
+<!-- BRAND REPORTS -->
+<div class="reports-sec">
+  <div class="reports-hd rv">
+    <h2>Brand Sustainability<br>Reports</h2>
+    <p>We assess fashion brands' environmental and social sustainability across seven key impact areas, with results compiled in these impact reports.</p>
+    <div class="reports-btns">
+      <a href="#" class="reports-btn-ghost">View all reports <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="#" class="reports-btn-fill">How we evaluate <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+  <div class="rg rv">
+    <!-- Eileen Fisher -->
+    <a href="#" class="rc d1" style="--rc-cream:#f0ece0;--rc-sage:#9ec4bc;--rc-tan:#c8a070">
+      <div class="rc-img">
+        <div class="rc-block-l"></div>
+        <div class="rc-block-r"></div>
+        <img src="https://www.datocms-assets.com/143982/1739717698-brands-eileen-fisher.png?ar64=NDoz&fit=crop" loading="lazy" alt="Eileen Fisher">
+      </div>
+      <div class="rc-body"><div class="rc-tag">Impact Report</div><div class="rc-name">EILEEN FISHER</div></div>
+    </a>
+    <!-- Toad&Co -->
+    <a href="#" class="rc d2" style="--rc-cream:#eeeae0;--rc-sage:#a4c2ba;--rc-tan:#c4a272">
+      <div class="rc-img">
+        <div class="rc-block-l"></div>
+        <div class="rc-block-r"></div>
+        <img src="https://www.datocms-assets.com/143982/1739723635-brands-toad-co.png?ar64=NDoz&fit=crop" loading="lazy" alt="Toad&Co">
+      </div>
+      <div class="rc-body"><div class="rc-tag">Impact Report</div><div class="rc-name">Toad&amp;Co</div></div>
+    </a>
+    <!-- Happy Earth -->
+    <a href="#" class="rc d3" style="--rc-cream:#f2eee4;--rc-sage:#a6c6be;--rc-tan:#c6a476">
+      <div class="rc-img">
+        <div class="rc-block-l"></div>
+        <div class="rc-block-r"></div>
+        <img src="https://www.datocms-assets.com/143982/1739722792-brands-happy-earth.png?ar64=NDoz&fit=crop" loading="lazy" alt="Happy Earth">
+      </div>
+      <div class="rc-body"><div class="rc-tag">Impact Report</div><div class="rc-name">Happy Earth</div></div>
+    </a>
+  </div>
+</div>
+
+<!-- WOMEN'S -->
+<div class="gender-hd rv">
+  <h2>Women's<br>Sustainable Clothing</h2>
+  <a href="/shop?gender=womens" class="gender-hd-browse">Browse women's clothing <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</div>
+
+<!-- Women's Coats -->
+<div class="cat rv">
+  <div class="cat-hd">
+    <div class="cat-title">Coats &amp; Jackets</div>
+    <a href="/shop?gender=womens&cat=outerwear" class="cat-lnk">Browse women's coats &amp; jackets <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+  <div class="pscroller">
+    <div class="ptrack" id="track-wcoats">
+      <!-- Sản phẩm sẽ load từ API: category=jackets, gender=womens -->
+    </div>
+    <div class="pg-row">
+      <span class="pg-count" id="pg-wcoats">1/3</span>
+      <button class="pg-btn" onclick="pgNav('wcoats',-1)" aria-label="Previous">&#8592;</button>
+      <button class="pg-btn" onclick="pgNav('wcoats',1)" aria-label="Next">&#8594;</button>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- Women's Dresses -->
+<div class="cat rv">
+  <div class="cat-hd"><div class="cat-title">Dresses</div><a href="/shop?gender=womens&cat=dresses" class="cat-lnk">Browse women's dresses <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+  <div class="pscroller">    <div class="ptrack" id="track-wdresses">
+      <!-- Sản phẩm sẽ load từ API: category=dresses, gender=womens -->
+    </div>
+    <div class="pg-row">
+      <span class="pg-count" id="pg-wdresses">1/2</span>
+      <button class="pg-btn" onclick="pgNav('wdresses',-1)" aria-label="Previous">&#8592;</button>
+      <button class="pg-btn" onclick="pgNav('wdresses',1)" aria-label="Next">&#8594;</button>
+    </div>  </div>
+</div>
+<div class="browse-row"><a href="/shop?gender=womens&cat=dresses" class="browse-btn">Browse women's dresses <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+<div class="divider"></div>
+
+<!-- Women's Shirts -->
+<div class="cat rv">
+  <div class="cat-hd"><div class="cat-title">Shirts &amp; Tops</div><a href="/shop?gender=womens&cat=tops" class="cat-lnk">Browse women's shirts &amp; tops <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+  <div class="pscroller">    <div class="ptrack" id="track-wtops">
+      <!-- Sản phẩm sẽ load từ API: category=tops, gender=womens -->
+    </div>
+    <div class="pg-row">
+      <span class="pg-count" id="pg-wtops">1/1</span>
+      <button class="pg-btn" onclick="pgNav('wtops',-1)" aria-label="Previous">&#8592;</button>
+      <button class="pg-btn" onclick="pgNav('wtops',1)" aria-label="Next">&#8594;</button>
+    </div>  </div>
+</div>
+<div class="browse-row"><a href="/shop?gender=womens&cat=tops" class="browse-btn">Browse women's shirts &amp; tops <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+
+<!-- MEN'S -->
+<div class="men-section">
+<div class="gender-hd men rv">
+  <h2>Men's<br>Sustainable Clothing</h2>
+  <a href="/shop?gender=mens" class="gender-hd-browse">Browse men's clothing <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</div>
+
+<!-- Men's Sweatshirts -->
+<div class="cat men rv">
+  <div class="cat-hd"><div class="cat-title">Sweatshirts &amp; Hoodies</div><a href="/shop?gender=mens&cat=hoodies" class="cat-lnk">Browse men's sweatshirts <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+  <div class="pscroller">    <div class="ptrack" id="track-mhoodis">
+      <!-- Sản phẩm sẽ load từ API: category=hoodies, gender=mens -->
+    </div>
+    <div class="pg-row">
+      <span class="pg-count" id="pg-mhoodis">1/2</span>
+      <button class="pg-btn" onclick="pgNav('mhoodis',-1)" aria-label="Previous">&#8592;</button>
+      <button class="pg-btn" onclick="pgNav('mhoodis',1)" aria-label="Next">&#8594;</button>
+    </div>  </div>
+</div>
+<div class="browse-row"><a href="/shop?gender=mens&cat=hoodies" class="browse-btn">Browse men's sweatshirts &amp; hoodies <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+<div class="divider"></div>
+
+<!-- Men's Shirts -->
+<div class="cat men rv">
+  <div class="cat-hd"><div class="cat-title">Shirts</div><a href="/shop?gender=mens&cat=tops" class="cat-lnk">Browse men's shirts <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+  <div class="pscroller">    <div class="ptrack" id="track-mshirts">
+      <!-- Sản phẩm sẽ load từ API: category=shirts, gender=mens -->
+    </div>
+    <div class="pg-row">
+      <span class="pg-count" id="pg-mshirts">1/2</span>
+      <button class="pg-btn" onclick="pgNav('mshirts',-1)" aria-label="Previous">&#8592;</button>
+      <button class="pg-btn" onclick="pgNav('mshirts',1)" aria-label="Next">&#8594;</button>
+    </div>  </div>
+</div>
+<div class="browse-row"><a href="/shop?gender=mens&cat=tops" class="browse-btn">Browse men's shirts <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+<div class="divider"></div>
+
+<!-- Men's T-Shirts -->
+<div class="cat men rv">
+  <div class="cat-hd"><div class="cat-title">T-Shirts</div><a href="/shop?gender=mens&cat=tops" class="cat-lnk">Browse men's T-shirts <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+  <div class="pscroller">    <div class="ptrack" id="track-tees">
+      <!-- Sản phẩm sẽ load từ API: category=tees, gender=mens -->
+    </div>
+    <div class="pg-row">
+      <span class="pg-count" id="pg-tees">1/2</span>
+      <button class="pg-btn" onclick="pgNav('tees',-1)" aria-label="Previous">&#8592;</button>
+      <button class="pg-btn" onclick="pgNav('tees',1)" aria-label="Next">&#8594;</button>
+    </div>  </div>
+</div>
+<div class="browse-row"><a href="/shop?gender=mens&cat=tops" class="browse-btn">Browse men's T-shirts <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+<div class="divider"></div>
+
+<!-- Men's Shorts -->
+<div class="cat men rv">
+  <div class="cat-hd"><div class="cat-title">Shorts</div><a href="/shop?gender=mens&cat=bottoms" class="cat-lnk">Browse men's shorts <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+  <div class="pscroller">    <div class="ptrack" id="track-shorts">
+      <!-- Sản phẩm sẽ load từ API: category=shorts, gender=mens -->
+    </div>
+    <div class="pg-row">
+      <span class="pg-count" id="pg-shorts">1/2</span>
+      <button class="pg-btn" onclick="pgNav('shorts',-1)" aria-label="Previous">&#8592;</button>
+      <button class="pg-btn" onclick="pgNav('shorts',1)" aria-label="Next">&#8594;</button>
+    </div>  </div>
+</div>
+<div class="browse-row"><a href="/shop?gender=mens&cat=bottoms" class="browse-btn">Browse men's shorts <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+</div><!-- end .men-section -->
+
+<!-- FLOATING BOTTOM NAV -->
+<div class="bottom-nav">
+  <a href="/" class="bnav on" aria-label="Home">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+  </a>
+  <div class="bn-sep"></div>
+  <a href="/shop" class="bnav" aria-label="Clothing">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>
+  </a>
+  <div class="bn-sep"></div>
+  <button class="bnav" aria-label="Search">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+  </button>
+</div>
+
+<!-- SEARCH MODAL -->
+<div id="searchModal" class="sm-overlay" aria-hidden="true">
+  <div class="sm-box">
+    <div class="sm-head">
+      <div class="sm-input-wrap">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="smInput" type="text" placeholder="Search for products, brands, articles" autocomplete="off" spellcheck="false">
+        <button id="smClear" class="sm-clear" aria-label="Clear" style="display:none">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <button id="smClose" class="sm-close" aria-label="Close">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="sm-tabs" id="smTabs">
+      <button class="sm-tab active" data-tab="all">All Results</button>
+      <button class="sm-tab" data-tab="products">Products</button>
+      <button class="sm-tab" data-tab="brands">Brands</button>
+      <button class="sm-tab" data-tab="articles">Articles</button>
+      <button class="sm-tab" data-tab="collections">Collections</button>
+    </div>
+    <div class="sm-results" id="smResults"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-inner">
+
+    <!-- Left: nav links -->
+    <nav class="f-nav">
+      <a href="#">Home</a>
+      <a href="#">About us</a>
+      <a href="#">Shop all</a>
+      <a href="#">Women's clothing</a>
+      <a href="#">Men's clothing</a>
+      <a href="#">How we evaluate sustainability</a>
+    </nav>
+
+    <!-- Mid-left: Follow us -->
+    <div class="f-col">
+      <span class="f-col-label">Follow us</span>
+      <a href="#">Twitter/X</a>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+
+    <!-- Mid-right: Contact us -->
+    <div class="f-col">
+      <span class="f-col-label">Contact us</span>
+      <a href="/cdn-cgi/l/email-protection#d2b1bdbca6b3b1a692b7b1bdbebbb4b7fcb1bdbf"><span class="__cf_email__" data-cfemail="b3d0dcddc7d2d0c7f3d6d0dcdfdad5d69dd0dcde"><span class="__cf_email__" data-cfemail="097d7b68677961687d3b3d3830496e64686065276a6664">[email&#160;protected]</span></span></a>
+    </div>
+
+    <!-- Right: EU funding badge -->
+    <div class="f-eu">
+      <img src="img/1729088755-kaasrahastanud_el_kaksiklogod_eng_hor_color_rgb-1-2x.webp" alt="Co-funded by the European Union – Investing in your future" class="f-eu-img">
+      <p class="f-eu-desc">This website is part of project "2021-2027.1.03.24-0431," co-financed by the European Union with €100,000 to develop a sustainable fashion advertising platform, connecting ethical brands and consumers for better discovery, comparison, and purchase.</p>
+    </div>
+
+  </div>
+
+  <div class="f-bot">
+    <p class="f-copy">© 2026 Ecolife. All rights reserved.</p>
+    <div class="f-ll">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="script.js"></script>
+<!-- Product tracks are loaded by script.js -->
+</body>
+</html>

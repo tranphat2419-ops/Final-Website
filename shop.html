@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Sustainable Clothing | Ecolife</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700;1,9..144,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root {
+  --font-primary:   'Fraunces', Georgia, serif;
+  --font-secondary: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --cream:   #f5f0e6;
+  --white:   #ffffff;
+  --border:  #ddd8cc;
+  --text:    #0d1a12;
+  --muted:   #536058;
+  --subtle:  #8fa49a;
+  --teal:    #2a9d8f;
+  --teal-d:  #1f7a6e;
+  --warm:    #d4a574;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-secondary);background:var(--cream);color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+
+/* ══════════════════════════════
+   STICKY NAV
+══════════════════════════════ */
+.sticky-nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(245,240,230,.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  height:58px;padding:0 44px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.sn-logo svg{height:22px;width:auto}
+.sn-links{display:flex;gap:24px;list-style:none}
+.sn-links a{font-size:13.5px;font-weight:500;color:var(--muted);transition:color .15s}
+.sn-links a:hover,.sn-links a.active{color:var(--text)}
+.sn-right{display:flex;align-items:center;gap:8px}
+.sn-search{
+  display:flex;align-items:center;gap:7px;
+  border:1px solid var(--border);border-radius:32px;
+  padding:7px 14px;width:186px;background:var(--white);cursor:pointer;transition:border-color .15s;
+}
+.sn-search:hover{border-color:var(--teal)}
+.sn-search span{font-size:13px;color:var(--subtle)}
+.sn-icon{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .18s;cursor:pointer}
+.sn-icon:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* ══════════════════════════════
+   HERO BANNER
+══════════════════════════════ */
+.shop-hero{
+  position:relative;overflow:hidden;
+  height:420px;
+  display:flex;align-items:flex-end;
+}
+.shop-hero-img{
+  position:absolute;inset:0;
+  background:#2d5a52;
+}
+.shop-hero-img img{
+  width:100%;height:100%;object-fit:cover;object-position:center 30%;
+  opacity:.65;
+}
+.shop-hero-content{
+  position:relative;z-index:2;
+  padding:0 44px 52px;
+  max-width:700px;
+}
+.shop-hero-eye{
+  font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:rgba(245,240,230,.7);margin-bottom:14px;
+}
+.shop-hero-title{
+  font-family:var(--font-primary);
+  font-size:clamp(32px,5vw,60px);
+  font-weight:800;color:var(--cream);
+  letter-spacing:-1.5px;line-height:1.05;
+  margin-bottom:22px;
+}
+.shop-hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.shop-hero-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:40px;
+  font-size:13px;font-weight:600;
+  background:var(--teal);color:#fff;
+  transition:background .2s,transform .15s;overflow:hidden;
+}
+.shop-hero-btn:hover{background:rgba(245,240,230,.92);color:var(--teal);transform:translateY(-1px)}
+.shop-hero-btn svg{transition:transform .2s}
+.shop-hero-btn:hover svg{transform:translateX(3px)}
+.shop-hero-btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:40px;
+  font-size:13px;font-weight:600;
+  border:1.5px solid rgba(245,240,230,.4);color:var(--cream);
+  transition:border-color .18s,background .18s;
+}
+.shop-hero-btn-ghost:hover{border-color:var(--cream);background:rgba(245,240,230,.1)}
+
+/* ══════════════════════════════
+   SHOP BODY
+══════════════════════════════ */
+.shop-body{
+  display:grid;
+  grid-template-columns:256px 1fr;
+  gap:0;
+  align-items:start;
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 44px;
+}
+
+/* ── Sidebar ── */
+.shop-sidebar{
+  position:sticky;
+  top:58px;
+  padding:40px 32px 40px 0;
+  border-right:1px solid var(--border);
+  min-height:calc(100vh - 58px);
+}
+.sidebar-section{margin-bottom:32px}
+.sidebar-section:last-child{margin-bottom:0}
+.sidebar-label{
+  font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;
+  color:var(--subtle);margin-bottom:14px;
+}
+/* Filter checkboxes */
+.filter-option{
+  display:flex;align-items:center;gap:10px;
+  padding:6px 0;cursor:pointer;
+}
+.filter-option input[type="checkbox"]{
+  appearance:none;-webkit-appearance:none;
+  width:17px;height:17px;border-radius:5px;
+  border:1.5px solid var(--border);background:var(--white);
+  cursor:pointer;position:relative;flex-shrink:0;
+  transition:all .15s;
+}
+.filter-option input[type="checkbox"]:checked{
+  background:var(--teal);border-color:var(--teal);
+}
+.filter-option input[type="checkbox"]:checked::after{
+  content:'';position:absolute;
+  left:3px;top:1px;width:8px;height:5px;
+  border-left:2px solid #fff;border-bottom:2px solid #fff;
+  transform:rotate(-45deg);
+}
+.filter-option:hover input[type="checkbox"]{border-color:var(--teal)}
+.filter-label-text{font-size:13.5px;font-weight:500;color:var(--muted)}
+.filter-option:hover .filter-label-text{color:var(--text)}
+/* Badge-style filter chips */
+.filter-chips{display:flex;flex-direction:column;gap:6px}
+.filter-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 14px;border-radius:40px;
+  font-size:12.5px;font-weight:600;cursor:pointer;
+  border:1.5px solid var(--border);background:transparent;
+  color:var(--muted);transition:all .15s;text-align:left;
+}
+.filter-chip:hover{border-color:var(--teal);color:var(--teal)}
+.filter-chip.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.filter-chip-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+/* Price range */
+.price-range-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.price-input{
+  width:80px;padding:8px 10px;border-radius:8px;
+  border:1.5px solid var(--border);background:var(--white);
+  font-size:13px;font-family:inherit;color:var(--text);
+  outline:none;transition:border-color .15s;
+}
+.price-input:focus{border-color:var(--teal)}
+.price-sep{font-size:12px;color:var(--subtle);flex-shrink:0}
+/* Clear filters */
+.clear-filters{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12.5px;font-weight:600;color:var(--subtle);
+  margin-top:8px;transition:color .15s;
+}
+.clear-filters:hover{color:var(--teal)}
+
+/* ── Main content ── */
+.shop-main{padding:32px 0 32px 40px}
+
+/* Toolbar */
+.shop-toolbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:28px;gap:16px;flex-wrap:wrap;
+}
+.shop-count{
+  font-size:14px;font-weight:600;color:var(--muted);
+}
+.shop-count strong{color:var(--text)}
+.shop-toolbar-right{display:flex;align-items:center;gap:12px}
+/* Active filter tags */
+.active-tags{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.active-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:40px;
+  background:rgba(42,157,143,.12);color:var(--teal-d);
+  font-size:12px;font-weight:600;
+}
+.active-tag-x{cursor:pointer;opacity:.7;transition:opacity .15s;background:none;color:inherit;padding:0;display:flex;align-items:center}
+.active-tag-x:hover{opacity:1}
+/* Sort select */
+.sort-wrap{position:relative}
+.sort-select{
+  appearance:none;-webkit-appearance:none;
+  padding:9px 36px 9px 14px;border-radius:40px;
+  border:1.5px solid var(--border);background:var(--white);
+  font-size:13px;font-weight:500;font-family:inherit;
+  color:var(--text);cursor:pointer;outline:none;
+  transition:border-color .15s;
+}
+.sort-select:hover,.sort-select:focus{border-color:var(--teal)}
+.sort-chevron{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  pointer-events:none;color:var(--muted);
+}
+/* View toggle */
+.view-toggle{display:flex;gap:2px;background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:3px}
+.view-btn{
+  width:32px;height:32px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--subtle);transition:all .15s;
+}
+.view-btn.active{background:var(--teal);color:#fff}
+.view-btn:hover:not(.active){background:var(--cream);color:var(--text)}
+
+/* ── Product Grid ── */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.product-grid.list-view{
+  grid-template-columns:1fr;
+  gap:12px;
+}
+
+/* Product card */
+.pc{
+  cursor:pointer;display:flex;flex-direction:column;
+  animation:pcIn .4s ease both;
+}
+@keyframes pcIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pc-img{
+  border-radius:14px;overflow:hidden;aspect-ratio:3/4;
+  background:var(--white);position:relative;
+  border:1px solid var(--border);
+}
+.pc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.pc:hover .pc-img img{transform:scale(1.05)}
+/* Hover arrow */
+.pc-img::after{
+  content:'';position:absolute;bottom:10px;right:10px;z-index:2;
+  width:34px;height:34px;border-radius:10px;
+  background:rgba(245,240,232,.95);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3 11L11 3M11 3H5M11 3V9' stroke='%23222' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:14px;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
+  opacity:0;transform:scale(.84);transition:opacity .22s,transform .22s;
+}
+.pc:hover .pc-img::after{opacity:1;transform:scale(1)}
+/* Badges */
+.pc-badges{position:absolute;top:9px;left:9px;z-index:2;display:flex;flex-direction:column;gap:4px}
+.pc-badge{
+  font-size:9px;font-weight:700;padding:3px 8px;border-radius:4px;
+  background:rgba(255,255,255,.92);color:var(--muted);
+  border:1px solid rgba(0,0,0,.08);letter-spacing:.15px;width:fit-content;
+}
+.pc-badge.green{background:rgba(42,157,143,.15);color:var(--teal-d);border-color:rgba(42,157,143,.2)}
+/* Info */
+.pc-info{padding:11px 2px 0}
+.pc-brand{font-size:11px;font-weight:600;color:var(--subtle);letter-spacing:.3px}
+.pc-name{font-size:13.5px;font-weight:700;color:var(--text);line-height:1.38;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-price{font-size:13.5px;font-weight:600;color:var(--muted);margin-top:4px}
+/* "View more" link */
+.pc-more{font-size:11px;font-weight:600;color:var(--teal);margin-top:4px;opacity:0;transition:opacity .15s}
+.pc:hover .pc-more{opacity:1}
+
+/* List view card */
+.product-grid.list-view .pc{
+  flex-direction:row;gap:16px;align-items:center;
+  background:var(--white);border-radius:14px;padding:16px;
+  border:1px solid var(--border);
+}
+.product-grid.list-view .pc-img{
+  flex-shrink:0;width:80px;height:100px;aspect-ratio:unset;border-radius:10px;
+}
+.product-grid.list-view .pc-img::after{display:none}
+.product-grid.list-view .pc-info{padding:0;flex:1;min-width:0}
+.product-grid.list-view .pc-name{white-space:normal}
+.product-grid.list-view .pc-more{opacity:1}
+
+/* ── Pagination ── */
+.pagination{
+  display:flex;align-items:center;justify-content:center;
+  gap:6px;padding:52px 0 20px;
+}
+.pag-btn{
+  min-width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13.5px;font-weight:600;
+  border:1.5px solid var(--border);background:var(--white);
+  color:var(--muted);cursor:pointer;transition:all .15s;
+  padding:0 8px;
+}
+.pag-btn:hover:not(:disabled){border-color:var(--teal);color:var(--teal)}
+.pag-btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.pag-btn:disabled{opacity:.4;cursor:default}
+.pag-sep{font-size:13px;color:var(--subtle);padding:0 4px}
+
+/* ══════════════════════════════
+   FLOATING BOTTOM NAV
+══════════════════════════════ */
+.bottom-nav{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:500;
+  background:#3d5a56;border-radius:52px;padding:5px;
+  display:flex;align-items:center;gap:2px;
+  box-shadow:0 4px 28px rgba(0,0,0,.22);
+  animation:bnIn .7s cubic-bezier(.22,1,.36,1) .3s both;
+}
+.bnav{
+  width:44px;height:44px;border-radius:44px;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.6);transition:all .22s cubic-bezier(.22,1,.36,1);
+}
+.bnav:hover{color:rgba(255,255,255,.9);background:rgba(255,255,255,.1)}
+.bnav.on{background:#fff;color:#3d5a56;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.bn-sep{width:1px;height:20px;background:rgba(255,255,255,.15);flex-shrink:0}
+@keyframes bnIn{from{opacity:0;transform:translateX(-50%) translateY(18px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* ── Search Modal ── */
+.sm-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.45);display:flex;align-items:flex-start;justify-content:center;padding:16px 16px 0;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.sm-overlay.open{opacity:1;pointer-events:all}
+.sm-box{width:100%;max-width:680px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.18);transform:translateY(-12px);transition:transform .22s cubic-bezier(.4,0,.2,1);max-height:calc(100vh - 100px);display:flex;flex-direction:column}
+.sm-overlay.open .sm-box{transform:translateY(0)}
+.sm-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #f0f0f0;flex-shrink:0}
+.sm-input-wrap{flex:1;display:flex;align-items:center;gap:10px;background:#f7f7f5;border-radius:10px;padding:10px 14px}
+.sm-input-wrap svg{color:#9a9a8e;flex-shrink:0}
+.sm-input-wrap input{flex:1;border:none;background:none;outline:none;font-size:15px;color:var(--text);font-family:inherit}
+.sm-input-wrap input::placeholder{color:#b0b0a0}
+.sm-clear{background:none;border:none;cursor:pointer;color:#9a9a8e;padding:0;display:flex;align-items:center}
+.sm-clear:hover{color:var(--text)}
+.sm-close{background:#f0f0ee;border:none;cursor:pointer;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--text);flex-shrink:0;transition:background .15s}
+.sm-close:hover{background:#e4e4e0}
+.sm-tabs{display:flex;gap:0;border-bottom:1px solid #f0f0f0;padding:0 16px;flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+.sm-tabs::-webkit-scrollbar{display:none}
+.sm-tab{background:none;border:none;cursor:pointer;font-size:13.5px;font-weight:500;color:#888;padding:12px 14px 11px;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s;font-family:inherit}
+.sm-tab:hover{color:var(--text)}
+.sm-tab.active{color:var(--teal);border-bottom-color:var(--teal)}
+.sm-results{overflow-y:auto;flex:1;padding:8px 0;scrollbar-width:thin;scrollbar-color:#e0e0d8 transparent}
+.sm-results::-webkit-scrollbar{width:4px}
+.sm-results::-webkit-scrollbar-thumb{background:#e0e0d8;border-radius:4px}
+.sm-row{display:flex;align-items:center;gap:14px;padding:12px 20px;cursor:pointer;transition:background .12s;text-decoration:none;color:inherit}
+.sm-row:hover{background:#f9f9f7}
+.sm-row-img{width:60px;height:60px;border-radius:8px;object-fit:cover;flex-shrink:0;background:#f0f0ee}
+.sm-row-icon{width:60px;height:60px;border-radius:8px;background:#f4f4f2;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#aaa}
+.sm-row-meta{flex:1;min-width:0}
+.sm-row-brand{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.sm-row-name{font-size:14.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm-row-sub{font-size:12px;color:#888;margin-top:2px}
+.sm-row-price{font-size:14px;font-weight:600;color:var(--teal);flex-shrink:0}
+.sm-empty{padding:40px 20px;text-align:center;color:#aaa;font-size:14px}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer{background:#5aada0;color:rgba(255,255,255,.9)}
+.f-inner{display:grid;grid-template-columns:2fr 1fr 1fr 2.2fr;gap:48px;padding:52px 44px 44px;align-items:start}
+.f-nav{display:flex;flex-direction:column;gap:14px}
+.f-nav a{font-size:18px;font-weight:500;color:rgba(255,255,255,.92);transition:color .15s;line-height:1.3}
+.f-nav a:hover{color:#fff}
+.f-col{display:flex;flex-direction:column;gap:10px}
+.f-col-label{font-size:12px;font-weight:600;color:rgba(255,255,255,.6);letter-spacing:.3px;margin-bottom:4px}
+.f-col a{font-size:14px;color:rgba(255,255,255,.85);transition:color .15s}
+.f-col a:hover{color:#fff}
+.f-eu{background:rgba(255,255,255,.95);border-radius:16px;padding:20px 22px;color:var(--text)}
+.f-eu-desc{font-size:10.5px;line-height:1.6;color:var(--muted)}
+.f-bot{border-top:1px solid rgba(255,255,255,.15);padding:16px 44px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.f-copy{font-size:12px;color:rgba(255,255,255,.55)}
+.f-ll{display:flex;gap:16px;flex-wrap:wrap}
+.f-ll a{font-size:12px;color:rgba(255,255,255,.55);transition:color .15s}
+.f-ll a:hover{color:#fff}
+
+/* ══════════════════════════════
+   MOBILE FILTER OVERLAY
+══════════════════════════════ */
+.mobile-filter-btn{
+  display:none;
+  align-items:center;gap:7px;
+  padding:9px 18px;border-radius:40px;
+  border:1.5px solid var(--border);background:var(--white);
+  font-size:13px;font-weight:600;color:var(--text);
+}
+.filter-overlay{
+  display:none;position:fixed;inset:0;z-index:300;
+  background:rgba(0,0,0,.4);
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.filter-overlay.open{opacity:1;pointer-events:all}
+.filter-panel{
+  position:absolute;left:0;top:0;bottom:0;
+  width:min(320px,90vw);
+  background:var(--cream);
+  transform:translateX(-100%);transition:transform .3s cubic-bezier(.22,1,.36,1);
+  overflow-y:auto;padding:28px 24px 40px;
+}
+.filter-overlay.open .filter-panel{transform:translateX(0)}
+.filter-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.filter-panel-title{font-family:var(--font-primary);font-size:22px;font-weight:800;color:var(--text)}
+.filter-close{width:32px;height:32px;border-radius:8px;background:#f0f0ee;display:flex;align-items:center;justify-content:center;color:var(--text);transition:background .15s}
+.filter-close:hover{background:var(--border)}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media(max-width:1200px){
+  .product-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:1024px){
+  .shop-body{grid-template-columns:1fr;padding:0 24px}
+  .shop-sidebar{display:none}
+  .shop-main{padding:24px 0}
+  .mobile-filter-btn{display:inline-flex}
+  .filter-overlay{display:block}
+  .product-grid{grid-template-columns:repeat(3,1fr)}
+  .sticky-nav{padding:0 24px}
+  .sn-links{display:none}
+  .sn-search{display:none}
+  .shop-hero-content{padding:0 24px 44px}
+}
+@media(max-width:768px){
+  .product-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .shop-body{padding:0 16px}
+  .shop-hero{height:320px}
+  .shop-hero-title{font-size:clamp(24px,6vw,40px)}
+  .shop-hero-btns{flex-wrap:wrap;gap:8px}
+  .shop-hero-content{padding:0 16px 36px}
+  .sticky-nav{padding:0 16px}
+  .shop-toolbar{flex-wrap:wrap;gap:10px}
+  .sort-select{font-size:13px;padding:8px 12px}
+  /* Footer */
+  .f-inner{grid-template-columns:1fr 1fr;padding:36px 16px 28px;gap:28px}
+  .f-eu{grid-column:1/-1}
+  .f-bot{padding:14px 16px 20px;flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media(max-width:480px){
+  .product-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .shop-body{padding:0 12px}
+  .shop-hero{height:260px}
+  .shop-hero-title{font-size:clamp(20px,7vw,32px);letter-spacing:-0.5px}
+  .shop-hero-btns{flex-direction:column;gap:8px}
+  .shop-hero-btn,.shop-hero-btn-ghost{width:100%;justify-content:center}
+  .shop-hero-content{padding:0 12px 28px}
+  .sticky-nav{padding:0 12px}
+  /* toolbar: stack result count + sort */
+  .shop-toolbar{flex-direction:column;align-items:flex-start;gap:8px}
+  .sort-select{width:100%}
+  /* pagination */
+  .shop-pagination{gap:6px}
+  .page-btn{width:34px;height:34px;font-size:13px}
+  /* footer */
+  .f-inner{grid-template-columns:1fr;padding:32px 12px 24px;gap:24px}
+  .f-nav a{font-size:15px}
+  .f-bot{padding:12px 12px 20px}
+  .f-ll{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <a href="index.html">
+    <svg viewBox="0 0 110 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:22px;width:auto">
+      <text x="0" y="26" font-family="Fraunces, Georgia, serif" font-size="28" font-weight="800" font-style="italic" fill="#2a9d8f" letter-spacing="-1">ecolife</text>
+    </svg>
+  </a>
+  <ul class="sn-links">
+    <li><a href="#" class="active">Browse</a></li>
+    <li><a href="#">Brands</a></li>
+    <li><a href="#">Learn</a></li>
+    <li><a href="#">Brand Reports</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="sn-right">
+    <button class="sn-search" aria-label="Search">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <span>Search products...</span>
+    </button>
+    <button class="sn-icon" aria-label="Account">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<div class="shop-hero">
+  <div class="shop-hero-img">
+    <img src="https://www.datocms-assets.com/143982/1741261747-shop-sustainable-mens-womens-clothing.png?ar64=MTY6OQ&fit=crop"
+      alt="Shop sustainable clothing"
+      onerror="this.style.display='none'">
+  </div>
+  <div class="shop-hero-content">
+    <div class="shop-hero-eye">Our Curated Products</div>
+    <h1 class="shop-hero-title">Shop Curated Items From Sustainability-Vetted Brands</h1>
+    <div class="shop-hero-btns">
+      <a href="#shop" class="shop-hero-btn">
+        Shop all
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#" class="shop-hero-btn-ghost">Browse women's</a>
+      <a href="#" class="shop-hero-btn-ghost">Browse men's</a>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP BODY -->
+<div class="shop-body" id="shop">
+
+  <!-- SIDEBAR -->
+  <aside class="shop-sidebar">
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Gender</div>
+      <div class="filter-chips">
+        <button class="filter-chip active" data-filter="gender" data-value="all">All</button>
+        <button class="filter-chip" data-filter="gender" data-value="womens">Women's</button>
+        <button class="filter-chip" data-filter="gender" data-value="mens">Men's</button>
+        <button class="filter-chip" data-filter="gender" data-value="unisex">Unisex</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Category</div>
+      <div class="filter-chips">
+        <button class="filter-chip active" data-filter="cat" data-value="all">All categories</button>
+        <button class="filter-chip" data-filter="cat" data-value="tops">Tops &amp; T-Shirts</button>
+        <button class="filter-chip" data-filter="cat" data-value="dresses">Dresses &amp; Jumpsuits</button>
+        <button class="filter-chip" data-filter="cat" data-value="bottoms">Bottoms</button>
+        <button class="filter-chip" data-filter="cat" data-value="outerwear">Outerwear</button>
+        <button class="filter-chip" data-filter="cat" data-value="hoodies">Hoodies &amp; Sweatshirts</button>
+        <button class="filter-chip" data-filter="cat" data-value="intimates">Intimates &amp; Socks</button>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Certifications</div>
+      <label class="filter-option">
+        <input type="checkbox" name="cert" value="organic"> <span class="filter-label-text">100% Organic</span>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="cert" value="vegan"> <span class="filter-label-text">100% Vegan</span>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="cert" value="fairtrade"> <span class="filter-label-text">Fair Trade</span>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="cert" value="recycled"> <span class="filter-label-text">Recycled Materials</span>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="cert" value="rds"> <span class="filter-label-text">RDS Certified Down</span>
+      </label>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Price Range</div>
+      <div class="price-range-row">
+        <input type="number" class="price-input" id="priceMin" placeholder="$0" min="0">
+        <span class="price-sep">to</span>
+        <input type="number" class="price-input" id="priceMax" placeholder="$500" min="0">
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Brand</div>
+      <label class="filter-option">
+        <input type="checkbox" name="brand" value="vottera" checked> <span class="filter-label-text">Vottera</span>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="brand" value="mate" checked> <span class="filter-label-text">MATE the Label</span>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="brand" value="kent" checked> <span class="filter-label-text">KENT</span>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="brand" value="patagonia" checked> <span class="filter-label-text">Patagonia</span>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="brand" value="eileen" checked> <span class="filter-label-text">Eileen Fisher</span>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="brand" value="cotopaxi" checked> <span class="filter-label-text">Cotopaxi</span>
+      </label>
+    </div>
+
+    <button class="clear-filters" onclick="clearFilters()">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      Clear all filters
+    </button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="shop-main">
+
+    <!-- Toolbar -->
+    <div class="shop-toolbar">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <button class="mobile-filter-btn" onclick="openFilters()">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+          Filters
+        </button>
+        <span class="shop-count"><strong id="productCount">1,239</strong> Products</span>
+        <div class="active-tags" id="activeTags"></div>
+      </div>
+      <div class="shop-toolbar-right">
+        <div class="sort-wrap">
+          <select class="sort-select" id="sortSelect" onchange="handleSort()">
+            <option value="relevance">Sort: Relevance</option>
+            <option value="new">New in</option>
+            <option value="price-asc">Price Ascending</option>
+            <option value="price-desc">Price Descending</option>
+            <option value="name-az">Name A → Z</option>
+            <option value="name-za">Name Z → A</option>
+          </select>
+          <svg class="sort-chevron" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridBtn" onclick="setView('grid')" aria-label="Grid view">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </button>
+          <button class="view-btn" id="listBtn" onclick="setView('list')" aria-label="List view">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid">
+      <!-- Products injected by JS -->
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination"></div>
+
+  </main>
+</div>
+
+<!-- MOBILE FILTER OVERLAY -->
+<div class="filter-overlay" id="filterOverlay" onclick="handleOverlayClick(event)">
+  <div class="filter-panel">
+    <div class="filter-panel-head">
+      <span class="filter-panel-title">Filters</span>
+      <button class="filter-close" onclick="closeFilters()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <!-- Mirror of sidebar content -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">Gender</div>
+      <div class="filter-chips">
+        <button class="filter-chip active" data-filter="gender" data-value="all">All</button>
+        <button class="filter-chip" data-filter="gender" data-value="womens">Women's</button>
+        <button class="filter-chip" data-filter="gender" data-value="mens">Men's</button>
+        <button class="filter-chip" data-filter="gender" data-value="unisex">Unisex</button>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Category</div>
+      <div class="filter-chips">
+        <button class="filter-chip active" data-filter="cat" data-value="all">All categories</button>
+        <button class="filter-chip" data-filter="cat" data-value="tops">Tops &amp; T-Shirts</button>
+        <button class="filter-chip" data-filter="cat" data-value="dresses">Dresses &amp; Jumpsuits</button>
+        <button class="filter-chip" data-filter="cat" data-value="bottoms">Bottoms</button>
+        <button class="filter-chip" data-filter="cat" data-value="outerwear">Outerwear</button>
+        <button class="filter-chip" data-filter="cat" data-value="hoodies">Hoodies &amp; Sweatshirts</button>
+        <button class="filter-chip" data-filter="cat" data-value="intimates">Intimates &amp; Socks</button>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Certifications</div>
+      <label class="filter-option"><input type="checkbox" name="cert-m" value="organic"> <span class="filter-label-text">100% Organic</span></label>
+      <label class="filter-option"><input type="checkbox" name="cert-m" value="vegan"> <span class="filter-label-text">100% Vegan</span></label>
+      <label class="filter-option"><input type="checkbox" name="cert-m" value="fairtrade"> <span class="filter-label-text">Fair Trade</span></label>
+    </div>
+    <button class="clear-filters" onclick="clearFilters()" style="margin-top:16px">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      Clear all filters
+    </button>
+  </div>
+</div>
+
+<!-- FLOATING BOTTOM NAV -->
+<div class="bottom-nav">
+  <a href="/" class="bnav" aria-label="Home">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+  </a>
+  <div class="bn-sep"></div>
+  <a href="/shop" class="bnav on" aria-label="Clothing">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg>
+  </a>
+  <div class="bn-sep"></div>
+  <button class="bnav" aria-label="Search">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+  </button>
+</div>
+
+<!-- SEARCH MODAL -->
+<div id="searchModal" class="sm-overlay" aria-hidden="true">
+  <div class="sm-box">
+    <div class="sm-head">
+      <div class="sm-input-wrap">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="smInput" type="text" placeholder="Search for products, brands, articles" autocomplete="off" spellcheck="false">
+        <button id="smClear" class="sm-clear" aria-label="Clear" style="display:none">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <button id="smClose" class="sm-close" aria-label="Close">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="sm-tabs">
+      <button class="sm-tab active" data-tab="all">All Results</button>
+      <button class="sm-tab" data-tab="products">Products</button>
+      <button class="sm-tab" data-tab="brands">Brands</button>
+      <button class="sm-tab" data-tab="articles">Articles</button>
+      <button class="sm-tab" data-tab="collections">Collections</button>
+    </div>
+    <div class="sm-results" id="smResults"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-inner">
+    <nav class="f-nav">
+      <a href="#">Home</a>
+      <a href="#">About us</a>
+      <a href="#">Shop all</a>
+      <a href="#">Women's clothing</a>
+      <a href="#">Men's clothing</a>
+      <a href="#">How we evaluate sustainability</a>
+    </nav>
+    <div class="f-col">
+      <span class="f-col-label">Follow us</span>
+      <a href="#">Twitter/X</a>
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+    <div class="f-col">
+      <span class="f-col-label">Contact us</span>
+      <a href="/cdn-cgi/l/email-protection#4a2925243e2b293e0a2f292526232c2f64292527"><span class="__cf_email__" data-cfemail="86e5e9e8f2e7e5f2c6e3e5e9eaefe0e3a8e5e9eb">[email&#160;protected]</span></a>
+    </div>
+    <div class="f-eu">
+      <p class="f-eu-desc">This website is part of project "2021-2027.1.03.24-0431," co-financed by the European Union with €100,000 to develop a sustainable fashion advertising platform, connecting ethical brands and consumers for better discovery, comparison, and purchase.</p>
+    </div>
+  </div>
+  <div class="f-bot">
+    <p class="f-copy">© 2026 Ecolife. All rights reserved.</p>
+    <div class="f-ll">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ─── Product Data (from live site) ─── */
+var PRODUCTS = [
+  {id:'vottera-unisex-organic-cotton-sweatshirts',brand:'Vottera',name:'Organic Cotton Sweatshirts - Unisex',price:59.99,img:'https://vottera.com/cdn/shop/files/organiccottonsweatshirtwomen_s.jpg?v=1759245986&width=800',badges:['100% Vegan','100% Organic','Fair Trade'],cat:'hoodies',gender:'unisex',href:'https://www.ecolife.com/en/product/vottera-unisex-organic-cotton-sweatshirts'},
+  {id:'vottera-mens-organic-cotton-oxford-shirt',brand:'Vottera',name:'Organic Cotton Oxford Shirt - Men\'s',price:69.99,img:'https://vottera.com/cdn/shop/files/Blue_Stripe_Organic_Oxford.jpg?v=1765486459&width=800',badges:['100% Vegan','100% Organic','Fair Trade'],cat:'tops',gender:'mens',href:'https://www.ecolife.com/en/product/vottera-mens-organic-cotton-oxford-shirt'},
+  {id:'vottera-womens-organic-cotton-polo-shirt',brand:'Vottera',name:'Organic Cotton Polo Shirt - Women\'s',price:39.99,img:'https://vottera.com/cdn/shop/files/organiccottonblackpoloshirts.jpg?v=1759244624&width=800',badges:['100% Vegan','100% Organic','Fair Trade'],cat:'tops',gender:'womens',href:'https://www.ecolife.com/en/product/vottera-womens-organic-cotton-polo-shirt'},
+  {id:'vottera-mens-organic-cotton-polo-shirt',brand:'Vottera',name:'Organic Cotton Polo Shirt - Men\'s',price:39.99,img:'https://vottera.com/cdn/shop/files/Men_scottonpoloshirts.jpg?v=1759245227&width=800',badges:['100% Vegan','100% Organic','Fair Trade'],cat:'tops',gender:'mens',href:'https://www.ecolife.com/en/product/vottera-mens-organic-cotton-polo-shirt'},
+  {id:'vottera-unisex-organic-cotton-pullover-hoodies',brand:'Vottera',name:'Organic Cotton Pullover Hoodies - Unisex',price:69.99,img:'https://vottera.com/cdn/shop/files/bluecottonhoodies.jpg?v=1759245003&width=800',badges:['100% Vegan','100% Organic','Fair Trade'],cat:'hoodies',gender:'unisex',href:'https://www.ecolife.com/en/product/vottera-unisex-organic-cotton-pullover-hoodies'},
+  {id:'mate-organic-classic-tee-maple',brand:'MATE the Label',name:'Organic Cotton Classic Tee Maple - Women\'s',price:33,img:'https://matethelabel.com/cdn/shop/files/240313_BC_MT_Q2_24_ECOM_LOOK_31_0024e.jpg?v=1743097465',badges:['100% Vegan','100% Organic'],cat:'tops',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-cotton-classic-tee-maple'},
+  {id:'mate-organic-classic-tee-pebble',brand:'MATE the Label',name:'Organic Cotton Classic Tee Pebble - Women\'s',price:33,img:'https://matethelabel.com/cdn/shop/files/240313_BC_MT_Q2_24_ECOM_LOOK_30_0038e.jpg?v=1743097229',badges:['100% Vegan','100% Organic'],cat:'tops',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-cotton-classic-tee-pebble'},
+  {id:'mate-organic-classic-tee-white',brand:'MATE the Label',name:'Organic Cotton Classic Tee White - Women\'s',price:33,img:'https://matethelabel.com/cdn/shop/files/240504_BC_MTL_TEE_SHOP_ECOM_LOOK_07_0034.jpg?v=1743097021',badges:['100% Vegan','100% Organic'],cat:'tops',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-cotton-classic-tee-white'},
+  {id:'mate-organic-classic-tee-black',brand:'MATE the Label',name:'Organic Cotton Classic Tee Black - Women\'s',price:33,img:'https://matethelabel.com/cdn/shop/files/240504_BC_MTL_TEE_SHOP_ECOM_LOOK_19_0026.jpg?v=1743097156',badges:['100% Vegan','100% Organic'],cat:'tops',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-cotton-classic-tee-black'},
+  {id:'mate-organic-classic-tee-forest',brand:'MATE the Label',name:'Organic Cotton Classic Tee Forest - Women\'s',price:33,img:'https://matethelabel.com/cdn/shop/files/240313_BC_MT_Q2_24_ECOM_LOOK_28_0024e.jpg?v=1743097340',badges:['100% Vegan','100% Organic'],cat:'tops',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-cotton-classic-tee-forest'},
+  {id:'mate-organic-linen-tank-jumpsuit',brand:'MATE the Label',name:'Organic Linen Tank Jumpsuit - Women\'s',price:74,img:'https://matethelabel.com/cdn/shop/files/240604_BC_MTL_Q2_JUNE_LINEN_TANK_JUMPSUIT_SALT_0016e.jpg?v=1718757879',badges:['100% Organic','100% Vegan'],cat:'dresses',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-linen-tank-jumpsuit'},
+  {id:'mate-organic-linen-square-neck-mini-dress',brand:'MATE the Label',name:'Organic Linen Square Neck Mini Dress - Women\'s',price:56,img:'https://matethelabel.com/cdn/shop/files/240604_BC_MTL_Q2_JUNE_LINEN_SQUARE_NECK_DRESS_SALT_0031e.jpg?v=1718749756',badges:['100% Organic','100% Vegan'],cat:'dresses',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-linen-square-neck-mini-dress'},
+  {id:'mate-organic-linen-button-front-dress',brand:'MATE the Label',name:'Organic Linen Button Front Dress Opal - Women\'s',price:99,img:'https://matethelabel.com/cdn/shop/files/241211_BC_MTL_FEB-MAR25_05_ORGANIC_LINEN_BUTTON_RONT_DRESS_OPAL_0058_0f96295e-0d1b-483c-88cc-17b8d8517dfa.jpg?v=1741637479',badges:['100% Organic','100% Vegan'],cat:'dresses',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-linen-button-front-dress-white'},
+  {id:'mate-organic-heavyweight-tank-dress',brand:'MATE the Label',name:'Organic Heavyweight Tank Dress - Women\'s',price:74,img:'https://matethelabel.com/cdn/shop/files/250311_MTL_MAR25_13_ORGANIC_HEAVYWEIGHT_TANK_DRESS_WALNUT_0036.jpg?v=1744130058',badges:['100% Organic','100% Vegan'],cat:'dresses',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-heavyweight-tank-dress'},
+  {id:'mate-hemp-wide-leg-lounge-pant-mineral',brand:'MATE the Label',name:'Hemp Wide-Leg Lounge Pant Mineral - Women\'s',price:82,img:'https://matethelabel.com/cdn/shop/files/23_RegenerativeHempRelaxedCropTeeMineral_RegenerativeHempPantMineral-1489_6c1bea06-816c-4fe5-aa01-81352820c9df.jpg?v=1748548879',badges:['100% Vegan'],cat:'bottoms',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-hemp-wide-leg-lounge-pant-mineral'},
+  {id:'mate-hemp-wide-leg-lounge-pant-cloud',brand:'MATE the Label',name:'Hemp Wide-Leg Lounge Pant Cloud - Women\'s',price:82,img:'https://matethelabel.com/cdn/shop/files/24_RegenerativeHempRelaxedCropTeeCloud_RegenerativeHempPantCloud-0841.jpg?v=1748872883',badges:['100% Vegan'],cat:'bottoms',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-hemp-wide-leg-lounge-pant-cloud'},
+  {id:'mate-organic-cotton-canvas-jumpsuit',brand:'MATE the Label',name:'Organic Cotton Canvas Jumpsuit - Women\'s',price:68,img:'https://matethelabel.com/cdn/shop/files/240711_BC_MTL_Q3_EDITORIAL_COTTON_CANVAS_0199.jpg?v=1722989382',badges:['100% Organic','100% Vegan'],cat:'dresses',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-cotton-canvas-jumpsuit'},
+  {id:'mate-organic-fleece-relaxed-sweatpant-bone',brand:'MATE the Label',name:'Organic Fleece Relaxed Pocket Sweatpant Bone - Women\'s',price:89,img:'https://matethelabel.com/cdn/shop/files/28_ORGANIC_FLEECE_RELAXED_POCKET_SWEATPANT_BONE-1850_622f8aac-b43f-4e8a-85a3-2f018b3ca75c.jpg?v=1745858862',badges:['100% Vegan','100% Organic'],cat:'bottoms',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-fleece-relaxed-pocket-sweatpant-bone'},
+  {id:'mate-organic-fleece-relaxed-sweatpant-grey',brand:'MATE the Label',name:'Organic Fleece Relaxed Pocket Sweatpant Grey - Women\'s',price:89,img:'https://matethelabel.com/cdn/shop/files/27_ORGANIC_FLEECE_RELAXED_POCKET_SWEATPANT_HEATHER_GREY-1741.jpg?v=1745858742',badges:['100% Vegan','100% Organic'],cat:'bottoms',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-fleece-relaxed-pocket-sweatpant-grey'},
+  {id:'mate-organic-fleece-wide-leg-pant-bone',brand:'MATE the Label',name:'Organic Fleece Wide Leg Pant Bone - Women\'s',price:82,img:'https://matethelabel.com/cdn/shop/files/240604_BC_MTL_Q2_JUNE_ESSENTIALS_RESHOOT_BONE_0012e_20efddbb-39f8-481d-972e-cfe67db8ebaa.jpg?v=1743183833',badges:['100% Vegan','100% Organic'],cat:'bottoms',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-fleece-wide-leg-pant-bone'},
+  {id:'mate-organic-fleece-wide-leg-pant-grey',brand:'MATE the Label',name:'Organic Fleece Wide Leg Pant Grey - Women\'s',price:82,img:'https://matethelabel.com/cdn/shop/files/240604_BC_MTL_Q2_JUNE_ESSENTIALS_RESHOOT_HEATHER_GREY_0039e_24283c05-6078-4b93-a76b-a14cc2fc7594.jpg?v=1743183932',badges:['100% Vegan','100% Organic'],cat:'bottoms',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-fleece-wide-leg-pant-grey'},
+  {id:'mate-organic-fleece-wide-leg-pant-mushroom',brand:'MATE the Label',name:'Organic Fleece Wide Leg Pant Mushroom - Women\'s',price:96,img:'https://matethelabel.com/cdn/shop/files/231218_BC_MTL_JAN_DELIVERIES_LOOK_05_PEBBLE_ALOE_0159e_af0494dd-0c6d-4f96-8bdc-f7677e4a9579.jpg?v=1714071829',badges:['100% Vegan','100% Organic'],cat:'bottoms',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-fleece-wide-leg-pant-mushroom'},
+  {id:'mate-seacell-tencel-everyday-jogger-pebble',brand:'MATE the Label',name:'Seacell Tencel Everyday Jogger Pebble - Women\'s',price:106,img:'https://matethelabel.com/cdn/shop/files/05-241211_BC_MTL_FEB-MAR25_SEACELL_COMFORT_EDITORIAL_0095_V2.jpg?v=1743095256',badges:['100% Vegan'],cat:'bottoms',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-seacell-tencel-everyday-jogger-pebble'},
+  {id:'mate-regenerative-hemp-easy-tank-cloud',brand:'MATE the Label',name:'Regenerative Hemp Easy Tank Cloud - Women\'s',price:40,img:'https://matethelabel.com/cdn/shop/files/20_RegenerativeHempEasyTankCloud_RegenerativeHempEasyShortCloud-1366_b6fd9a20-1d93-47b9-bdb5-14aa6e272956.jpg?v=1748449960',badges:['100% Vegan'],cat:'tops',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-regenerative-hemp-easy-tank-cloud'},
+  {id:'mate-regenerative-hemp-easy-tank-mineral',brand:'MATE the Label',name:'Regenerative Hemp Easy Tank Mineral - Women\'s',price:40,img:'https://matethelabel.com/cdn/shop/files/19_RegenerativeHempEasyTankMineral-1433.jpg?v=1748449869',badges:['100% Vegan'],cat:'tops',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-regenerative-hemp-easy-tank-mineral'},
+  {id:'mate-organic-stretch-sports-bra-bone',brand:'MATE the Label',name:'Organic Stretch Sports Bra Bone - Women\'s',price:40,img:'https://matethelabel.com/cdn/shop/files/231218_BC_MTL_JAN_DELIVERIES_LOOK_23_MOVE_0021e.jpg?v=1743185460',badges:['100% Vegan'],cat:'intimates',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-stretch-sports-bra-bone'},
+  {id:'mate-organic-stretch-racer-tank-bone',brand:'MATE the Label',name:'Organic Stretch Racer Tank Bone - Women\'s',price:47,img:'https://matethelabel.com/cdn/shop/files/240123_BC_MTL_Q1_24_ECOM_LOOK_23_0112_EDT.jpg?v=1743185256',badges:['100% Vegan'],cat:'tops',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-stretch-racer-tank-bone'},
+  {id:'mate-organic-cotton-trouser-sock',brand:'MATE the Label',name:'Organic Cotton Trouser Sock Bone Conch Raffia - Women\'s',price:28,img:'https://matethelabel.com/cdn/shop/files/250311_MTL_MAR25_21_ORGANIC_TROUSER_SOCK_3PK_RAFFIA_CONCH_BONE_0047_ec139772-c3db-43eb-b461-fbb1ccd9cb11.jpg?v=1744906355',badges:['100% Vegan'],cat:'intimates',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-cotton-trouser-sock-bone-conch-raffia'},
+  {id:'mate-organic-stretch-pocket-short-pebble',brand:'MATE the Label',name:'Organic Stretch Pocket Short Pebble - Women\'s',price:54,img:'https://matethelabel.com/cdn/shop/files/240123_BC_MTL_Q1_24_ECOM_LOOK_23_0063_EDTcopy_a47e8e6e-b786-4fa2-994a-d076a1836418.jpg?v=1716657257',badges:['100% Vegan'],cat:'bottoms',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-stretch-pocket-short-pebble'},
+  {id:'kent-womens-organic-cotton-high-waist-brief',brand:'KENT',name:'Organic Cotton High Waist Brief - Women\'s',price:21,img:'https://www.wearkent.com/cdn/shop/products/43_2048x2048.png?v=1745500209',badges:['100% Organic','100% Vegan'],cat:'intimates',gender:'womens',href:'https://www.ecolife.com/en/product/kent-womens-organic-cotton-high-waist-brief'},
+  {id:'mate-organic-comfort-high-brief-black',brand:'MATE the Label',name:'Organic Comfort High Waist Brief Black - Women\'s',price:19,img:'https://matethelabel.com/cdn/shop/files/241210_BC_MTL_DEC-FEB25_29_CORE_TRIANGLE_BRALETTE_BLACK_COREHIGH_WAIST_BRIEF_BLACK_0022.jpg?v=1743015000',badges:['100% Vegan'],cat:'intimates',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-comfort-high-brief-black'},
+  {id:'mate-tencel-wireless-triangle-bra-black',brand:'MATE the Label',name:'Tencel Comfort Wireless Triangle Bra Black - Women\'s',price:33,img:'https://matethelabel.com/cdn/shop/files/241210_BC_MTL_DEC-FEB25_17_TENCEL_COMFORT_WIRELESS_TRIANGLE_BRA_JETBLACK_TENCEL_COMFORT_BOYSHORT_JETBLACK_0005_910222f7-37fd-48b3-a9ac-8954d20775dc.jpg?v=1743018569',badges:['100% Vegan'],cat:'intimates',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-tencel-wireless-triangle-bra-black'},
+  {id:'mate-organic-comfort-cami-black',brand:'MATE the Label',name:'Organic Comfort Cami Black - Women\'s',price:30,img:'https://matethelabel.com/cdn/shop/files/20250127_LightWork_MateTheLabel_ApparelFlats_SetA_OrganicComfortCami_JBLK_0093_fa95e695-8c12-40c8-b465-f4b7a5cf16bf_540x.jpg?v=1743011644',badges:['100% Vegan'],cat:'intimates',gender:'womens',href:'https://www.ecolife.com/en/product/mate-the-label-womens-organic-comfort-cami-black'},
+];
+
+/* ─── State ─── */
+var state = {
+  page: 1,
+  perPage: 24,
+  sort: 'relevance',
+  view: 'grid',
+  filters: { gender: 'all', cat: 'all' },
+  activeTags: []
+};
+
+/* ─── Render products ─── */
+function getFiltered() {
+  var arr = PRODUCTS.slice();
+  if (state.filters.gender !== 'all') {
+    arr = arr.filter(function(p){ return p.gender === state.filters.gender || p.gender === 'unisex'; });
+  }
+  if (state.filters.cat !== 'all') {
+    arr = arr.filter(function(p){ return p.cat === state.filters.cat; });
+  }
+  // Sort
+  if (state.sort === 'price-asc') arr.sort(function(a,b){ return a.price-b.price; });
+  else if (state.sort === 'price-desc') arr.sort(function(a,b){ return b.price-a.price; });
+  else if (state.sort === 'name-az') arr.sort(function(a,b){ return a.name.localeCompare(b.name); });
+  else if (state.sort === 'name-za') arr.sort(function(a,b){ return b.name.localeCompare(a.name); });
+  return arr;
+}
+
+function renderGrid() {
+  var filtered = getFiltered();
+  var total = filtered.length;
+  var start = (state.page - 1) * state.perPage;
+  var page = filtered.slice(start, start + state.perPage);
+
+  document.getElementById('productCount').textContent = total.toLocaleString();
+
+  var grid = document.getElementById('productGrid');
+  grid.className = 'product-grid' + (state.view === 'list' ? ' list-view' : '');
+  grid.innerHTML = '';
+
+  if (page.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;padding:60px 0;text-align:center;color:var(--subtle);font-size:14px;">No products match your filters.</div>';
+  } else {
+    page.forEach(function(p, i) {
+      var badgesHtml = p.badges.slice(0,2).map(function(b){
+        var isGreen = b.includes('Organic') || b.includes('Vegan');
+        return '<span class="pc-badge'+(isGreen?' green':'')+'">'+b+'</span>';
+      }).join('');
+      var a = document.createElement('a');
+      a.href = p.href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.className = 'pc';
+      a.style.animationDelay = Math.min(i * 30, 300) + 'ms';
+      a.innerHTML =
+        '<div class="pc-img">'
+          +'<div class="pc-badges">'+badgesHtml+'</div>'
+          +'<img src="'+p.img+'" loading="lazy" alt="'+p.name+'" '
+          +'onerror="this.src=\'https://placehold.co/400x500/ede9e1/888?text=No+Image\'">'
+        +'</div>'
+        +'<div class="pc-info">'
+          +'<div class="pc-brand">'+p.brand+'</div>'
+          +'<div class="pc-name">'+p.name+'</div>'
+          +'<div class="pc-price">$'+(p.price%1===0?p.price:p.price.toFixed(2))+'</div>'
+          +'<div class="pc-more">View more →</div>'
+        +'</div>';
+      grid.appendChild(a);
+    });
+  }
+
+  renderPagination(total);
+}
+
+function renderPagination(total) {
+  var pages = Math.ceil(total / state.perPage);
+  var pag = document.getElementById('pagination');
+  if (pages <= 1) { pag.innerHTML = ''; return; }
+
+  var html = '';
+  // Prev
+  html += '<button class="pag-btn" onclick="goPage('+(state.page-1)+')" '+(state.page===1?'disabled':'')+'>‹</button>';
+  // Pages
+  for (var i = 1; i <= pages; i++) {
+    if (i === 1 || i === pages || (i >= state.page-2 && i <= state.page+2)) {
+      html += '<button class="pag-btn'+(i===state.page?' active':'') +'" onclick="goPage('+i+')">'+i+'</button>';
+    } else if (i === state.page-3 || i === state.page+3) {
+      html += '<span class="pag-sep">…</span>';
+    }
+  }
+  // Next
+  html += '<button class="pag-btn" onclick="goPage('+(state.page+1)+')" '+(state.page===pages?'disabled':'')+'>›</button>';
+  pag.innerHTML = html;
+}
+
+function goPage(n) {
+  state.page = n;
+  renderGrid();
+  document.getElementById('shop').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ─── Filters ─── */
+document.querySelectorAll('.filter-chip[data-filter]').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var filter = this.dataset.filter;
+    var value = this.dataset.value;
+    // Update all matching chips (sidebar + mobile)
+    document.querySelectorAll('.filter-chip[data-filter="'+filter+'"]').forEach(function(b){b.classList.remove('active')});
+    document.querySelectorAll('.filter-chip[data-filter="'+filter+'"][data-value="'+value+'"]').forEach(function(b){b.classList.add('active')});
+    state.filters[filter] = value;
+    state.page = 1;
+    updateActiveTags();
+    renderGrid();
+  });
+});
+
+function updateActiveTags() {
+  var tags = [];
+  if (state.filters.gender !== 'all') tags.push({label: state.filters.gender === 'womens' ? "Women's" : state.filters.gender === 'mens' ? "Men's" : 'Unisex', key:'gender'});
+  if (state.filters.cat !== 'all') {
+    var catNames = {tops:"Tops & T-Shirts",dresses:"Dresses & Jumpsuits",bottoms:"Bottoms",outerwear:"Outerwear",hoodies:"Hoodies & Sweatshirts",intimates:"Intimates & Socks"};
+    tags.push({label: catNames[state.filters.cat] || state.filters.cat, key:'cat'});
+  }
+  state.activeTags = tags;
+  var el = document.getElementById('activeTags');
+  el.innerHTML = tags.map(function(t){
+    return '<span class="active-tag">'+t.label+'<button class="active-tag-x" onclick="removeTag(\''+t.key+'\')" aria-label="Remove filter">'
+      +'<svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>'
+      +'</button></span>';
+  }).join('');
+}
+
+function removeTag(key) {
+  state.filters[key] = 'all';
+  document.querySelectorAll('.filter-chip[data-filter="'+key+'"]').forEach(function(b){b.classList.remove('active')});
+  document.querySelectorAll('.filter-chip[data-filter="'+key+'"][data-value="all"]').forEach(function(b){b.classList.add('active')});
+  state.page = 1;
+  updateActiveTags();
+  renderGrid();
+}
+
+function clearFilters() {
+  state.filters = {gender:'all',cat:'all'};
+  document.querySelectorAll('.filter-chip').forEach(function(b){b.classList.remove('active')});
+  document.querySelectorAll('.filter-chip[data-value="all"]').forEach(function(b){b.classList.add('active')});
+  document.querySelectorAll('input[type="checkbox"]').forEach(function(c){c.checked=false});
+  state.page = 1;
+  updateActiveTags();
+  renderGrid();
+}
+
+/* ─── Sort ─── */
+function handleSort() {
+  state.sort = document.getElementById('sortSelect').value;
+  state.page = 1;
+  renderGrid();
+}
+
+/* ─── View toggle ─── */
+function setView(v) {
+  state.view = v;
+  document.getElementById('gridBtn').classList.toggle('active', v==='grid');
+  document.getElementById('listBtn').classList.toggle('active', v==='list');
+  renderGrid();
+}
+
+/* ─── Mobile filter overlay ─── */
+function openFilters() { document.getElementById('filterOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeFilters() { document.getElementById('filterOverlay').classList.remove('open'); document.body.style.overflow=''; }
+function handleOverlayClick(e) { if(e.target===document.getElementById('filterOverlay')) closeFilters(); }
+
+/* ─── Bottom nav active state ─── */
+document.querySelectorAll('.bnav').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.bnav').forEach(function(b){b.classList.remove('on')});
+    this.classList.add('on');
+  });
+});
+
+/* ─── Read URL params and pre-apply filters ─── */
+function applyUrlParams() {
+  var params = new URLSearchParams(window.location.search);
+  var gender = params.get('gender');
+  var cat    = params.get('cat');
+
+  if (gender && gender !== 'all') {
+    state.filters.gender = gender;
+    document.querySelectorAll('.filter-chip[data-filter="gender"]').forEach(function(b){ b.classList.remove('active'); });
+    document.querySelectorAll('.filter-chip[data-filter="gender"][data-value="'+gender+'"]').forEach(function(b){ b.classList.add('active'); });
+  }
+  if (cat && cat !== 'all') {
+    state.filters.cat = cat;
+    document.querySelectorAll('.filter-chip[data-filter="cat"]').forEach(function(b){ b.classList.remove('active'); });
+    document.querySelectorAll('.filter-chip[data-filter="cat"][data-value="'+cat+'"]').forEach(function(b){ b.classList.add('active'); });
+  }
+  updateActiveTags();
+}
+
+/* ─── If API available, load from it; otherwise use static data ─── */
+(function(){
+  applyUrlParams();
+
+  if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+    fetch('/api/products?limit=200')
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if (data.products && data.products.length > 0) {
+          PRODUCTS = data.products.map(function(p){
+            return {
+              id: p._id || p.slug || '',
+              brand: p.brand || '',
+              name: p.name,
+              price: p.price,
+              img: p.image || '',
+              badges: p.badges || [],
+              cat: p.category || 'tops',
+              gender: p.gender || 'unisex',
+              href: p.slug ? '/product/' + p.slug : '#'
+            };
+          });
+          renderGrid();
+        } else {
+          renderGrid();
+        }
+      })
+      .catch(function(err){
+        console.warn('API load failed, using static data:', err.message);
+        renderGrid();
+      });
+  } else {
+    renderGrid();
+  }
+})();
+/* ─── Search Modal ─── */
+(function(){
+  var modal    = document.getElementById('searchModal');
+  var input    = document.getElementById('smInput');
+  var clearBtn = document.getElementById('smClear');
+  var closeBtn = document.getElementById('smClose');
+  var results  = document.getElementById('smResults');
+  var tabs     = document.querySelectorAll('.sm-tab');
+  var searchBtn = document.querySelector('.bnav[aria-label="Search"]');
+  var activeTab = 'all';
+
+  if(!modal || !input || !closeBtn || !results) return;
+
+  var SM_DATA = {
+    products: PRODUCTS.slice(0, 6).map(function(p){
+      return {brand: p.brand, name: p.name, price: p.price, img: p.img, href: p.href};
+    }),
+    brands: [
+      {name:'Happy Earth', sub:'Brand', href:'/shop'},
+      {name:'Patagonia',   sub:'Brand', href:'/shop'},
+      {name:'Cotopaxi',    sub:'Brand', href:'/shop'},
+      {name:'Eileen Fisher',sub:'Brand',href:'/shop'},
+      {name:'Tentree',     sub:'Brand', href:'/shop'},
+    ],
+    articles: [
+      {name:'What Is TENCEL Lyocell?',    sub:'Article', href:'#'},
+      {name:'What Is Recycled Cotton?',   sub:'Article', href:'#'},
+      {name:'What Is Organic Cotton?',    sub:'Article', href:'#'},
+      {name:'Dictionary: Greenwashing',   sub:'Article', href:'#'},
+    ],
+    collections: [
+      {name:"Women's Recycled Polyester Shorts",     sub:'Collection', href:'/shop?gender=womens&cat=bottoms'},
+      {name:"Women's Fair Trade Shirts & Tops",      sub:'Collection', href:'/shop?gender=womens&cat=tops'},
+      {name:"Men's Sustainable Hoodies",             sub:'Collection', href:'/shop?gender=mens&cat=hoodies'},
+    ]
+  };
+
+  function openModal(){
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    document.querySelectorAll('.bnav').forEach(function(b){ b.classList.remove('on'); });
+    if(searchBtn) searchBtn.classList.add('on');
+    setTimeout(function(){ input.focus(); }, 100);
+    renderResults();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    document.querySelectorAll('.bnav').forEach(function(b){ b.classList.remove('on'); });
+    var clothingBtn = document.querySelector('.bnav[aria-label="Clothing"]');
+    if(clothingBtn) clothingBtn.classList.add('on');
+  }
+
+  if(searchBtn) searchBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target===modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+
+  input.addEventListener('input', function(){
+    if(clearBtn) clearBtn.style.display = input.value ? '' : 'none';
+    renderResults();
+  });
+  if(clearBtn) clearBtn.addEventListener('click', function(){
+    input.value=''; clearBtn.style.display='none';
+    input.focus(); renderResults();
+  });
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      activeTab = tab.dataset.tab;
+      renderResults();
+    });
+  });
+
+  function filter(arr, q){
+    if(!q) return arr;
+    q = q.toLowerCase();
+    return arr.filter(function(x){ return (x.name||'').toLowerCase().includes(q)||(x.brand||'').toLowerCase().includes(q); });
+  }
+  function iconBrand(){
+    return '<div class="sm-row-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.57a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.57a2 2 0 0 0-1.34-2.23z"/></svg></div>';
+  }
+  function iconArticle(){
+    return '<div class="sm-row-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></div>';
+  }
+  function iconCollection(){
+    return '<div class="sm-row-icon"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>';
+  }
+
+  function renderResults(){
+    var q = input.value.trim();
+    var html = '';
+
+    if(activeTab==='products'||activeTab==='all'){
+      // Search live from PRODUCTS array
+      var prodList = q
+        ? PRODUCTS.filter(function(p){ return (p.name||'').toLowerCase().includes(q.toLowerCase())||(p.brand||'').toLowerCase().includes(q.toLowerCase()); }).slice(0,8)
+        : PRODUCTS.slice(0,6);
+      prodList.forEach(function(p){
+        var price = '$'+(p.price%1===0?p.price:p.price.toFixed(2));
+        html += '<a class="sm-row" href="'+(p.href||'#')+'">'
+          +'<img class="sm-row-img" src="'+p.img+'" alt="'+p.name+'" loading="lazy" onerror="this.style.display=\'none\'">'
+          +'<div class="sm-row-meta">'
+          +'<div class="sm-row-brand">'+p.brand+'</div>'
+          +'<div class="sm-row-name">'+p.name+'</div>'
+          +'</div>'
+          +'<div class="sm-row-price">'+price+'</div>'
+          +'</a>';
+      });
+    }
+    if(activeTab==='brands'||activeTab==='all'){
+      filter(SM_DATA.brands, q).forEach(function(b){
+        html += '<a class="sm-row" href="'+(b.href||'/shop')+'">'+iconBrand()
+          +'<div class="sm-row-meta"><div class="sm-row-name">'+b.name+'</div><div class="sm-row-sub">'+b.sub+'</div></div></a>';
+      });
+    }
+    if(activeTab==='articles'||activeTab==='all'){
+      filter(SM_DATA.articles, q).forEach(function(a){
+        html += '<a class="sm-row" href="'+(a.href||'#')+'">'+iconArticle()
+          +'<div class="sm-row-meta"><div class="sm-row-name">'+a.name+'</div><div class="sm-row-sub">'+a.sub+'</div></div></a>';
+      });
+    }
+    if(activeTab==='collections'||activeTab==='all'){
+      filter(SM_DATA.collections, q).forEach(function(c){
+        html += '<a class="sm-row" href="'+(c.href||'/shop')+'">'+iconCollection()
+          +'<div class="sm-row-meta"><div class="sm-row-name">'+c.name+'</div><div class="sm-row-sub">'+c.sub+'</div></div></a>';
+      });
+    }
+    results.innerHTML = html || '<div class="sm-empty">No results found</div>';
+  }
+})();
+
+</script>
+</body>
+</html>
